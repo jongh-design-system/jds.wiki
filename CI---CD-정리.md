@@ -1,3 +1,6 @@
+- 직접적으로 실행되는 CI/CD 과정은 `.github/workflows` 폴더에 명시되어 있습니다
+- 각 workflow에서는 composite actions를 활용합니다. 이는 .github/actions 폴더에 명시되어 있습니다
+
 ## CI (Continuous Integration)
 CI 파이프라인은 코드 변경 사항을 자동으로 통합하고 테스트하여 코드의 안정성을 유지하는 것을 목표로 합니다. 주요 과정은 다음과 같습니다.
 
