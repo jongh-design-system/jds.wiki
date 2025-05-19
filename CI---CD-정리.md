@@ -83,10 +83,10 @@ CD 파이프라인은 CI를 통과한 코드 변경 사항을 실제 운영 환�
 CI 파이프라인의 1, 2번 단계와 동일하게 최신 코드를 가져오고 PNPM 환경 설정 및 의존성을 설치합니다. 캐시를 활용합니다.
 전체 패키지 빌드 (PNPM Turbo Build)
 
-pnpm turbo build 명령을 사용하여 프로젝트 내 모든 패키지를 빌드합니다.
+pnpm turbo build 명령을 사용하여 프로젝트 내 모든 패키지를 빌드합니다
 결정 이유:
-만약 배포 대상인 ui 패키지와 docs 패키지가 모두 공통 패키지 a에 의존하고 있다고 가정해 보겠습니다. 이 경우, turbo --filter 옵션을 사용하여 ui와 docs를 각각 따로 빌드하게 되면, Turborepo의 빌드 특성상 각 빌드 프로세스에서 공통 의존성인 a 패키지가 먼저 빌드됩니다. 결과적으로 a 패키지가 두 번 빌드되어 불필요한 시간 손실이 발생할 수 있습니다.
-따라서 모든 패키지를 한 번에 빌드하는 방식을 채택했습니다. 이렇게 하면 Turborepo가 전체 의존성 관계를 파악하여 각 패키지를 효율적으로 한 번만 빌드합니다. 이는 CD 파이프라인의 복잡성을 줄이는 동시에, 원격 캐시(Remote Cache) 활용을 최적화하여 전체 빌드 시간을 단축하거나 최소한 손해를 보지 않도록 하는 더 나은 접근 방식이라고 판단했습니다.
+- 만약 배포 대상인 ui 패키지와 docs 패키지가 모두 공통 패키지 a에 의존하고 있다고 가정해 보겠습니다. 이 경우, turbo --filter 옵션을 사용하여 ui와 docs를 각각 따로 빌드하게 되면, Turborepo의 빌드 특성상 각 빌드 프로세스에서 공통 의존성인 a 패키지가 먼저 빌드됩니다. 결과적으로 a 패키지가 두 번 빌드되어 불필요한 시간 손실이 발생할 수 있습니다.
+- 따라서 모든 패키지를 한 번에 빌드하는 방식을 채택했습니다. 이렇게 하면 Turborepo가 전체 의존성 관계를 파악하여 각 패키지를 효율적으로 한 번만 빌드합니다. 이는 CD 파이프라인의 복잡성을 줄이는 동시에, 원격 캐시(Remote Cache) 활용을 최적화하여 전체 빌드 시간을 단축하거나 최소한 손해를 보지 않도록 하는 더 나은 접근 방식이라고 판단했습니다.
 빌드 아티팩트 업로드 (Artifact Upload)
 
 2단계에서 빌드된 결과물(아티팩트)을 후속 배포 단계에서 사용할 수 있도록 업로드합니다.
@@ -98,8 +98,8 @@ deploy-ui와 deploy-docs 작업은 병렬로 실행되어 배포 시간을 단�
 아티팩트 다운로드 (Artifact Download):
 3단계에서 업로드된 빌드 결과물 중 해당 패키지(UI 또는 Docs)의 아티팩트를 다운로드합니다.
 대상 플랫폼 배포 실행:
-UI 패키지: Chromatic의 chromaui/action@latest GitHub Action을 사용하여 UI 컴포넌트를 시각적으로 테스트하고 배포합니다.
-Docs 패키지: AWS S3 (Simple Storage Service)에 정적 파일을 업로드하고, AWS CloudFront를 통해 콘텐츠를 배포합니다.
-Playwright 캐시 등록 (Playwright Cache Registration)
+- UI 패키지: Chromatic의 chromaui/action@latest GitHub Action을 사용하여 UI 컴포넌트를 시각적으로 테스트하고 배포합니다.
+- Docs 패키지: AWS S3 (Simple Storage Service)에 정적 파일을 업로드하고, AWS CloudFront를 통해 콘텐츠를 배포합니다.
+-Playwright 캐시 등록 (Playwright Cache Registration)
 
 다음 CI/CD 실행 시 Playwright 관련 설정 시간을 단축하기 위해 현재 사용된 Playwright 바이너리 및 관련 파일을 캐시에 등록합니다.
